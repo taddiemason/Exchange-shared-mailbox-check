@@ -33,6 +33,11 @@ $sorted = $results | Sort-Object DisplayName
 $sorted | Format-Table DisplayName, UserPrincipalName, PrimarySmtpAddress, SignInEnabled, LastLogonTime, MailboxSizeGB -AutoSize
 
 # ---- Export to TXT ----
-$txtPath = "$env:USERPROFILE\Desktop\SharedMailboxes.txt"
+$ReportPath = "C:\scripts\Exchange-Shared-Mailbox-Reports"
+if (!(Test-Path $ReportPath)) {
+    New-Item -ItemType Directory -Path $ReportPath -Force | Out-Null
+}
+
+$txtPath = "$ReportPath\SharedMailboxes.txt"
 $sorted | Format-Table DisplayName, UserPrincipalName, PrimarySmtpAddress, SignInEnabled, LastLogonTime, MailboxSizeGB -AutoSize | Out-String -Width 400 | Out-File -FilePath $txtPath -Encoding UTF8
 Write-Host "Exported to $txtPath" -ForegroundColor Green
