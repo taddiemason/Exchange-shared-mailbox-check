@@ -30,13 +30,22 @@ You will be prompted to sign in with your Exchange Online admin credentials. The
 
 The report includes the following columns:
 
-| Column | Description |
-|---|---|
-| DisplayName | The display name of the shared mailbox |
-| UserPrincipalName | The UPN / login address of the mailbox |
-| PrimarySmtpAddress | The primary email address of the mailbox |
-| SignInEnabled | Whether sign-in is enabled for the mailbox account |
-| LastLogonTime | The last time someone logged into the mailbox |
-| MailboxSizeGB | The total size of the mailbox in gigabytes |
+| Column | Width | Description |
+|---|---|---|
+| DisplayName | 48 | The display name of the shared mailbox |
+| UserPrincipalName | 44 | The UPN / login address of the mailbox |
+| PrimarySmtpAddress | 48 | The primary email address of the mailbox |
+| SignIn | 6 | Whether sign-in is enabled for the mailbox account |
+| LastLogon | 16 | Last logon as `yyyy-MM-dd HH:mm`, or `Never` |
+| SizeGB | 7 | The total size of the mailbox in gigabytes |
 
-Results are displayed in the console and exported to:
+Widths are fixed rather than auto-sized, and total 174 characters including
+separators. `-AutoSize` cannot be used here: Exchange returns a 70-character
+GUID UPN for mailboxes created from a group, and sizing to that value starved
+the last two columns until `MailboxSizeGB` stopped printing altogether. A UPN
+longer than its column wraps onto a second line instead of being cut.
+
+Results are displayed in the console and exported to `SharedMailboxes.txt` on
+the desktop. The desktop location is resolved at runtime, so a machine where
+OneDrive Known Folder Move has redirected it
+(`C:\Users\<user>\OneDrive - <tenant>\Desktop`) exports correctly.
