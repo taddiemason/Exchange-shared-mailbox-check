@@ -1,0 +1,32 @@
+# Safety net for this tool. Each tool keeps its own rules so they travel with
+# it wherever the folder ends up: in the launcher these audits are git
+# submodules, and the launcher's own .gitignore does not reach inside here.
+
+# Saved credentials. Every tool that caches a login writes DPAPI-encrypted XML,
+# only decryptable by the account that wrote it -- but it still names the
+# partner account and must never leave the machine.
+*credentials.xml
+.env
+*.env
+
+# Generated client output -- NEVER commit. Anything this tool writes about a
+# real client names their kit or their people, so none of it belongs here.
+*.csv
+*.txt
+*.docx
+logs/
+*.log
+
+
+# Per-machine launcher preference, written by Start-Audit.ps1. Machine state,
+# not configuration - it should never follow the repo to another box.
+audit-suite-prefs.json
+
+# OS / editor noise
+Thumbs.db
+.DS_Store
+
+# Raw API dumps from a debug switch. Secrets are redacted before these are
+# written, but they still describe a client's estate object by object.
+Debug-Raw-*.json
+Debug-Raw-*.xml
